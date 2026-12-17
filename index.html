@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GiftKart — browse gift cards and submit unused gift cards for review.">
+<title>GiftKart — Buy & Sell Gift Cards</title>
+<style>
+:root{--ink:#21143e;--purple:#673de6;--purple2:#8b69f3;--pale:#f4f0ff;--muted:#6e6880;--line:#e9e4f3;--white:#fff;--green:#16865b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fcfbff}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:min(1120px,92%);margin:auto}.topbar{background:#21143e;color:#eee8ff;font-size:13px;padding:9px 0;text-align:center}.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.logo{font-size:25px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--purple)}.links{display:flex;gap:27px;align-items:center;color:#514967;font-weight:650;font-size:14px}.links a:hover{color:var(--purple)}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer;transition:.2s}.btn-primary{background:var(--purple);color:white;box-shadow:0 8px 20px #673de62a}.btn-primary:hover{background:#5230c4;transform:translateY(-1px)}.btn-light{background:#fff;color:var(--purple);border:1px solid #e6ddff}.btn-outline{background:transparent;border:1px solid #d9cff8;color:var(--purple)}.hero{background:linear-gradient(120deg,#251344,#4b2b99 65%,#7655d9);color:white;border-radius:28px;padding:58px 6%;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;overflow:hidden;position:relative}.eyebrow{display:inline-block;background:#ffffff20;border:1px solid #ffffff35;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:750;letter-spacing:.5px}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-2px;margin:17px 0}.hero p{color:#e5dcff;line-height:1.7;max-width:510px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{min-height:245px;display:grid;place-items:center;position:relative}.gift-stack{width:245px;height:190px;position:relative;transform:rotate(-8deg)}.gift{position:absolute;width:205px;height:128px;border-radius:18px;box-shadow:0 20px 40px #140a2b55;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:850;border:1px solid #ffffff70}.gift.one{background:linear-gradient(135deg,#fff,#e9ddff);color:#5932c8;left:20px;top:5px;transform:rotate(12deg)}.gift.two{background:linear-gradient(135deg,#ffdc8b,#ff9e76);color:#713b28;left:0;top:55px;transform:rotate(-8deg)}.gift.three{background:linear-gradient(135deg,#b4f1d6,#54cba0);color:#145c47;left:43px;top:90px;transform:rotate(9deg)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 52px}.trust div{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:700}.trust b{font-size:22px}.section{padding:14px 0 48px}.section-head{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:22px}.section h2{font-size:30px;letter-spacing:-1px;margin:0 0 7px}.sub{color:var(--muted);margin:0;font-size:14px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 5px 20px #24134408}.card-art{height:115px;border-radius:13px;display:grid;place-items:center;font-size:25px;font-weight:900;letter-spacing:-1px;margin-bottom:14px}.amazon{background:linear-gradient(135deg,#fff1d9,#ffd28a);color:#693e0a}.play{background:linear-gradient(135deg,#e0f9ed,#8bdcb1);color:#176c48}.apple{background:linear-gradient(135deg,#f1edff,#c7b6ff);color:#49329b}.steam{background:linear-gradient(135deg,#e5efff,#a9c8f4);color:#244a80}.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:12px}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.tag{font-size:11px;background:#f1edff;color:#6342c7;padding:6px 8px;border-radius:20px;font-weight:750}.small-btn{padding:9px 12px;font-size:12px;border-radius:9px}
+.sell{background:#f3efff;border:1px solid #e6ddff;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.sell h2{font-size:31px;letter-spacing:-1px;margin:0 0 12px}.sell ul{padding-left:19px;color:#554c6b;line-height:1.9;font-size:14px}.formbox{background:white;padding:22px;border-radius:18px;border:1px solid var(--line)}label{display:block;font-size:12px;font-weight:750;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #ded8eb;border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #673de615}.formbox .btn{width:100%;margin-top:15px}.notice{font-size:11px;color:#766e87;line-height:1.5;margin:12px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:white;border:1px solid var(--line);padding:20px;border-radius:16px}.step .num{width:34px;height:34px;border-radius:10px;background:var(--pale);color:var(--purple);display:grid;place-items:center;font-weight:850}.step h3{margin:14px 0 7px;font-size:16px}.step p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+footer{margin-top:35px;background:#21143e;color:#eae4ff;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot p{color:#bdb2d7;font-size:12px;max-width:520px;line-height:1.6}.footlinks{display:flex;gap:18px;font-size:13px;align-items:center}
+.modal{display:none;position:fixed;inset:0;background:#170d2dbb;z-index:10;padding:18px;place-items:center}.modal.show{display:grid}.modalbox{background:white;border-radius:20px;padding:25px;width:min(440px,100%);box-shadow:0 20px 70px #0004}.modalbox h3{margin:0 0 8px}.modalbox p{color:var(--muted);font-size:13px;line-height:1.6}.close{float:right;background:#f2eff8;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#21143e;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;font-size:13px;max-width:90%;text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:38px 7%}.hero-art{min-height:190px}.trust{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.sell{grid-template-columns:1fr;padding:23px}.steps{grid-template-columns:1fr}.links{gap:13px}.links a:not(.navbuy){display:none}}
+@media(max-width:430px){.grid{gap:10px}.card{padding:11px}.card-art{height:90px;font-size:19px}.card-bottom{align-items:flex-start;gap:8px;flex-direction:column}.section h2{font-size:25px}.hero h1{letter-spacing:-1.5px}.logo{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">A simple place to discover gift cards • India</div>
+<header class="wrap">
+  <nav class="nav">
+    <a class="logo" href="#">Gift<span>Kart</span></a>
+    <div class="links"><a href="#buy">Buy gift cards</a><a href="#sell">Sell a gift card</a><a href="#how">How it works</a><a class="btn btn-primary navbuy" href="#buy">Explore cards</a></div>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">GIFT CARDS MADE SIMPLE</span>
+      <h1>Give a little joy.<br>Get more choice.</h1>
+      <p>Explore popular gift card categories or submit an unused gift card for a review. Clear steps, helpful support and no confusing checkout promises.</p>
+      <div class="hero-actions"><a class="btn btn-light" href="#buy">Explore gift cards</a><a class="btn btn-outline" style="color:white;border-color:#ffffff80" href="#sell">Sell your card</a></div>
+    </div>
+    <div class="hero-art" aria-label="Decorative gift cards"><div class="gift-stack"><div class="gift one">GiftKart</div><div class="gift two">A little joy</div><div class="gift three">For you ✦</div></div></div>
+  </section>
+  <section class="trust" aria-label="Marketplace information">
+    <div><b>✦</b><span>Simple browsing<br><small style="color:#817990;font-weight:500">Clear card categories</small></span></div>
+    <div><b>✓</b><span>Review before sale<br><small style="color:#817990;font-weight:500">Seller requests checked</small></span></div>
+    <div><b>♡</b><span>Human support<br><small style="color:#817990;font-weight:500">Questions welcome</small></span></div>
+  </section>
+  <section class="section" id="buy">
+    <div class="section-head"><div><h2>Explore gift cards</h2><p class="sub">A preview of categories GiftKart may support.</p></div><span class="tag">INDIA</span></div>
+    <div class="grid">
+      <article class="card"><div class="card-art amazon">amazon</div><h3>Shopping</h3><p>Shopping gift card category</p><div class="card-bottom"><span class="tag">Popular category</span><button class="btn btn-primary small-btn" onclick="showInfo('Shopping gift cards')">Enquire</button></div></article>
+      <article class="card"><div class="card-art play">Google Play</div><h3>Apps & games</h3><p>Digital entertainment category</p><div class="card-bottom"><span class="tag">Popular category</span><button class="btn btn-primary small-btn" onclick="showInfo('Apps & games gift cards')">Enquire</button></div></article>
+      <article class="card"><div class="card-art apple">Apple</div><h3>Technology</h3><p>Digital services category</p><div class="card-bottom"><span class="tag">Coming soon</span><button class="btn btn-outline small-btn" onclick="showInfo('Technology gift cards')">Enquire</button></div></article>
+      <article class="card"><div class="card-art steam">STEAM</div><h3>Gaming</h3><p>Gaming gift card category</p><div class="card-bottom"><span class="tag">Coming soon</span><button class="btn btn-outline small-btn" onclick="showInfo('Gaming gift cards')">Enquire</button></div></article>
+    </div>
+    <p class="notice">Brand names are shown only as category examples. GiftKart is not claiming affiliation, authorization, available stock, or endorsement by these brands. Listings and sales must not go live until the required supplier/resale permissions are in place.</p>
+  </section>
+  <section class="section" id="sell">
+    <div class="sell">
+      <div><span class="tag">SELL WITH GIFTKART</span><h2>Have an unused gift card?</h2><p class="sub">Send us the basic details. We'll review your request and contact you about the next steps.</p><ul><li>Submit your card details for review</li><li>Receive an indicative response after checks</li><li>Never share a PIN or redemption code in this form</li></ul></div>
+      <form class="formbox" id="sellForm">
+        <h3 style="margin:0">Seller enquiry</h3>
+        <label for="sellerName">Your name</label><input id="sellerName" required maxlength="80" placeholder="Enter your name">
+        <label for="sellerContact">Email or phone</label><input id="sellerContact" required maxlength="100" placeholder="How can we contact you?">
+        <label for="brand">Gift card brand/category</label><select id="brand" required><option value="">Select a category</option><option>Shopping</option><option>Apps & games</option><option>Technology</option><option>Gaming</option><option>Other</option></select>
+        <label for="amount">Card value (₹)</label><input id="amount" type="number" min="1" max="1000000" required placeholder="e.g. 500">
+        <label for="notes">Additional information (optional)</label><textarea id="notes" rows="2" maxlength="500" placeholder="Expiry date or other non-sensitive details"></textarea>
+        <button class="btn btn-primary" type="submit">Send review request</button>
+        <p class="notice">Do not enter gift card numbers, PINs, passwords, OTPs or redemption codes. This demo stores requests only in this browser and does not send them to GiftKart.</p>
+      </form>
+    </div>
+  </section>
+  <section class="section" id="how">
+    <div class="section-head"><div><h2>How GiftKart works</h2><p class="sub">A straightforward process from enquiry to confirmation.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Explore or enquire</h3><p>Browse the categories or tell us what kind of gift card you're interested in.</p></div>
+      <div class="step"><div class="num">02</div><h3>We review</h3><p>Availability, seller identity and card validity must be checked before any transaction.</p></div>
+      <div class="step"><div class="num">03</div><h3>Confirm securely</h3><p>Any future purchase or payout will use an approved provider and documented terms.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><div class="logo" style="color:white">Gift<span>Kart</span></div><p>GiftKart is an early-stage marketplace concept. This starter website is an enquiry-only demo, not a live store. No gift cards are currently offered for sale and no payments or payouts are processed.</p></div><div class="footlinks"><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="mailto:hello@giftkart.example">Contact</a></div></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><button class="close" onclick="closeModal()" aria-label="Close">✕</button><h3 id="modalTitle">GiftKart enquiry</h3><p id="modalText">Thanks for your interest. This is a demonstration website; no order or payment is being placed.</p><button class="btn btn-primary" onclick="closeModal()">Got it</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+function showInfo(category){document.getElementById('modalTitle').textContent=category;document.getElementById('modalText').textContent='Thanks for your interest in '+category+'. This starter site is not connected to inventory or checkout yet, so no purchase can be made. Please contact the site owner to discuss availability.';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('sellForm').addEventListener('submit',e=>{e.preventDefault();const data={name:document.getElementById('sellerName').value,contact:document.getElementById('sellerContact').value,category:document.getElementById('brand').value,amount:document.getElementById('amount').value,notes:document.getElementById('notes').value,createdAt:new Date().toISOString()};let items=[];try{items=JSON.parse(localStorage.getItem('giftkart_demo_requests')||'[]')}catch(_){}items.push(data);localStorage.setItem('giftkart_demo_requests',JSON.stringify(items));e.target.reset();document.getElementById('toast').textContent='Demo request saved in this browser only. It has not been sent to GiftKart.';document.getElementById('toast').style.display='block';setTimeout(()=>document.getElementById('toast').style.display='none',4500)});
+</script>
+</body></html>
